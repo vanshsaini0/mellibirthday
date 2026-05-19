@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;font-family:'Quicksand',sans-serif;background:pink;color:white;overflow:hidden}
+section{height:100vh;display:none;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:20px}
+#scene1{display:flex}
+h1,h2{font-family:'Pacifico',cursive}
+button{padding:12px 20px;border:none;border-radius:25px;background:#ff4d88;color:white;cursor:pointer;margin-top:15px}
+
+.heart{position:fixed;font-size:20px;animation:float linear}
+@keyframes float{from{transform:translateY(100vh)}to{transform:translateY(-120vh)}}
+
+.fade{animation:fadeIn 1s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+img{width:180px;border-radius:15px;margin:10px}
+video{width:300px;border-radius:15px}
+/* CAKE */
+.cake{
+  width:200px;
+  height:120px;
+  background:#ffb6c1;
+  border-radius:20px;
+  position:relative;
+  margin:20px auto;
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.cake::before{
+  content:'';
+  position:absolute;
+  width:100%;
+  height:30px;
+  background:#ff8fab;
+  top:-30px;
+  border-radius:20px 20px 0 0;
+}
+
+/* CANDLES */
+.candle{
+  width:10px;
+  height:30px;
+  background:#fff;
+  position:absolute;
+  top:-40px;
+  border-radius:3px;
+}
+
+.candle:nth-child(1){left:30%}
+.candle:nth-child(2){left:50%}
+.candle:nth-child(3){left:70%}
+
+/* FLAME */
+.flame{
+  width:10px;
+  height:15px;
+  background:orange;
+  border-radius:50%;
+  position:absolute;
+  top:-15px;
+  animation:flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker{
+  from{transform:scale(1)}
+  to{transform:scale(1.2)}
+}
+
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  background:red;
+  top:0;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(100vh) rotate(360deg);
+    opacity:0;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<section id="welcome" style="display:flex">
+  <h1>Tap to Enter 💖</h1>
+  <button onclick="start()">Enter 🎁</button>
+</section>
+
+<div id="main" style="display:none">
+
+<section id="scene1" class="fade">
+  <h2 id="text"></h2>
+  <button onclick="nextManual()">Next ➡️</button>
+</section>
+
+<section id="scene2" class="fade">
+  <h2>For My Sweet Girl💖</h2>
+  <img src="meli fat photo.jpg">
+  <img src="photo_1_2026-05-19_20-01-56.jpg">
+  <button onclick="nextManual()">Next ➡️</button>
+</section>
+
+<section id="scene3" class="fade">
+  <h2>Vansh and Melinda's wedding😝😝🎥</h2>
+  <video id="myVideo" controls>
+    <source src="melli and vansh weddin.mp4">
+  </video>
+  <button onclick="nextManual()">Next ➡️</button>
+</section>
+
+<section id="scene4" class="fade">
+  <h2>For my special one 💌</h2>
+  <p>Happy Birthday Beautiful❤️<br>
+Happy Birthday to the prettiest girl with the prettiest soul 🤍✨
+
+It’s honestly crazy how a girl from another country became one of the most important people in my life. No matter how far away you are, you still manage to make my days better just by talking to me.
+
+You deserve all the happiness, love, peace, and success in the world because you truly are someone special. Your smile, your energy, your voice, your presence — everything about you has this way of making people feel warm and happy.
+
+I’m really grateful that life somehow made our paths cross. I know I'm sharing it a little late but that's how I feel for you, I would have given yout the biggest birthday hug but you wish to born so far,
+No problem , now you're stuck with me,we will meet soon😌🤍
+
+Enjoy your day, birthday girl.
+Stay soft, stay beautiful, and stay mine… at least a little bit🫶✨
+</p>
+  <button onclick="nextManual()">Next ➡️</button>
+</section>
+
+<section id="scene5" class="fade">
+  <h2></h2>
+
+  <div class="cake">
+    <div class="candle" id="c1"><div class="flame" id="f1"></div></div>
+    <div class="candle" id="c2"><div class="flame" id="f2"></div></div>
+    <div class="candle" id="c3"><div class="flame" id="f3"></div></div>
+  </div>
+
+  <button onclick="blowCandles()">Blow out the candles🎂</button></button>
+  <button onclick="nextManual()">Next ➡️</button>
+</section>
+
+<section id="scene6" class="fade">
+  <h1>Always smile beautiful and don't forget me😘💖</h1>
+</section>
+
+</div>
+
+<audio id="music" src="Studio_Killers_-_JENNY_CeeNaija.com_.mp3"></audio>
+
+<script>
+let currentScene = 1;
+
+function start(){
+ document.getElementById('welcome').style.display='none';
+ document.getElementById('main').style.display='block';
+ document.body.style.background='linear-gradient(#ffd6e0,#fff0f6)';
+ document.getElementById('music').play();
+ type();
+ hearts();
+}
+
+// typing
+let msg="I made this for you way back but I made some changes now as you become really close to me😘💖";
+let i=0;
+function type(){
+ if(i<msg.length){
+  document.getElementById('text').innerHTML+=msg[i];
+  i++;
+  setTimeout(type,50);
+ }
+}
+
+// manual next
+function nextManual(){
+ if(currentScene < 6){
+  document.getElementById('scene'+currentScene).style.display='none';
+  currentScene++;
+  document.getElementById('scene'+currentScene).style.display='flex';
+ }
+}
+
+// hearts
+function hearts(){
+ setInterval(()=>{
+  let h=document.createElement('div');
+  h.className='heart';
+  h.innerHTML='💖';
+  h.style.left=Math.random()*100+'vw';
+  h.style.animationDuration=(4+Math.random()*4)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+ },300);
+}
+
+let video = document.getElementById("myVideo");
+let music = document.getElementById("music");
+
+function blowCandles(){
+  // turn off flames
+  document.getElementById("f1").style.display="none";
+  document.getElementById("f2").style.display="none";
+  document.getElementById("f3").style.display="none";
+
+  // 🎆 CONFETTI EXPLOSION
+  for(let i=0;i<100;i++){
+    let confetti=document.createElement("div");
+    confetti.className="confetti";
+
+    confetti.style.left=Math.random()*100+"vw";
+    confetti.style.backgroundColor=
+      ["#ff4d88","#ffd700","#00ffcc","#ff6ec7","#ffffff"][Math.floor(Math.random()*5)];
+
+    confetti.style.animationDuration=(2+Math.random()*3)+"s";
+
+    document.body.appendChild(confetti);
+
+    setTimeout(()=>confetti.remove(),5000);
+  }
+}
+
+window.addEventListener("load", () => {
+  let video = document.getElementById("myVideo");
+  let music = document.getElementById("music");
+
+  video.addEventListener("play", () => {
+    music.pause();
+  });
+
+  video.addEventListener("pause", () => {
+    music.play();
+  });
+
+  video.addEventListener("ended", () => {
+    music.play();
+  });
+});
+
+
+</script>
+
+</body>
+</html>
